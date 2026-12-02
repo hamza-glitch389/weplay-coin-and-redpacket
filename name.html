@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Coin Purchase Demo</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Banner image for header logo */
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Banner image for User Found icon */
+    .check {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="header">
+
+      <div class="brand">
+
+        <div class="brand-icon">
+          <img
+            src="banner.jpg"
+            alt="Coin Purchase"
+          >
+        </div>
+
+        <span>
+          Red Packet  Purchase
+        </span>
+
+      </div>
+
+
+      <nav>
+
+        <a href="#">
+          About Us
+        </a>
+
+        <a href="#">
+          Help
+        </a>
+
+        <a href="#">
+          Parental Controls
+        </a>
+
+        <a
+          href="admin.html"
+          class="admin-link"
+        >
+          Support
+        </a>
+
+      </nav>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="main">
+
+      <div class="card">
+
+        <h1>
+          Enter your WePlay ID
+        </h1>
+
+
+        <div class="tabs">
+
+          <div class="tab active">
+            Enter User ID
+          </div>
+
+        </div>
+
+
+        <div class="form-area">
+
+          <!-- User ID -->
+
+          <label for="userId">
+            Enter your WePlay ID
+          </label>
+
+
+          <input
+            type="text"
+            id="userId"
+            placeholder="Enter your User ID"
+            autocomplete="off"
+            inputmode="numeric"
+          >
+
+
+          <div class="help">
+How to get user ID?          </div>
+
+
+          <!-- Next -->
+
+          <button
+            id="nextBtn"
+            type="button"
+            onclick="findUser()"
+          >
+            Next
+          </button>
+
+
+          <!-- Loading -->
+
+          <div
+            id="loading"
+            class="loading hidden"
+          >
+
+            <div class="spinner"></div>
+
+            <span>
+              Processing...
+            </span>
+
+          </div>
+
+
+          <!-- Result -->
+
+          <div
+            id="result"
+            class="result hidden"
+          >
+
+            <div class="check">
+              <img
+                src="banner.jpg"
+                alt="Confirm user ID"
+              >
+            </div>
+
+
+            <div class="result-title">
+Confirm user ID            </div>
+
+
+            <div
+              id="userName"
+              class="user-name"
+            >
+            </div>
+
+
+            <button
+              class="continue-btn"
+              type="button"
+              onclick="continuePurchase()"
+            >
+              Continue
+            </button>
+
+          </div>
+
+
+          <!-- Error -->
+
+          <div
+            id="error"
+            class="error hidden"
+          >
+            User ID not found.
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+      <span>
+Copyright @ 2021 WEJOY PTE.LTD. All Rights Reserved.      </span>
+
+
+      <a href="#">
+        Legal Documents
+      </a>
+
+    </footer>
+
+  </div>
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
+  <script src="script.js"></script>
+
+</body>
+</html>

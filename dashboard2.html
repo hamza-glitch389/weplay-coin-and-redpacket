@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Coin Purchase Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    /* =====================================
+       PROFESSIONAL DASHBOARD
+    ===================================== */
+
+    .dashboard-page {
+      min-height: 100vh;
+      background:
+        radial-gradient(
+          circle at top right,
+          rgba(108, 92, 231, 0.12),
+          transparent 35%
+        ),
+        #f5f7fb;
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    /* =====================================
+       HEADER
+    ===================================== */
+
+    .dashboard-header {
+      min-height: 72px;
+      padding: 0 6%;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid #e8eaf2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+    }
+
+
+    .dashboard-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #171827;
+    }
+
+
+    /* =====================================
+       HEADER BANNER IMAGE
+    ===================================== */
+
+    .dashboard-logo {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 13px;
+      overflow: hidden;
+
+      background: linear-gradient(
+        135deg,
+        #6c5ce7,
+        #8e7dff
+      );
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      box-shadow:
+        0 8px 20px rgba(108,92,231,0.22);
+    }
+
+
+    .dashboard-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+
+    .dashboard-home {
+      text-decoration: none;
+      color: #5d5b70;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+
+    .dashboard-home:hover {
+      background: #f0efff;
+      color: #6c5ce7;
+    }
+
+
+    /* =====================================
+       MAIN
+    ===================================== */
+
+    .dashboard-main {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      padding: 42px 0 60px;
+      flex: 1;
+    }
+
+
+    /* =====================================
+       WELCOME
+    ===================================== */
+
+    .dashboard-welcome {
+      margin-bottom: 25px;
+    }
+
+
+    .dashboard-welcome h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #171827;
+      letter-spacing: -0.6px;
+    }
+
+
+    .dashboard-welcome h1 span {
+      color: #6c5ce7;
+    }
+
+
+    .dashboard-welcome p {
+      margin: 8px 0 0;
+      color: #77768a;
+      font-size: 15px;
+    }
+
+
+    /* =====================================
+       USER CARD
+    ===================================== */
+
+    .user-card {
+      background: #ffffff;
+      border: 1px solid #e9e9f1;
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 38px;
+      box-shadow:
+        0 12px 35px rgba(27, 25, 55, 0.06);
+    }
+
+
+    .user-details {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+
+
+    /* =====================================
+       USER BANNER IMAGE
+    ===================================== */
+
+    .user-avatar {
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
+      border-radius: 17px;
+
+      overflow: hidden;
+
+      background: linear-gradient(
+        135deg,
+        #6c5ce7,
+        #8e7dff
+      );
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      box-shadow:
+        0 8px 20px rgba(108,92,231,0.20);
+    }
+
+
+    .user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+
+    .user-details h3 {
+      margin: 0 0 7px;
+      color: #171827;
+      font-size: 18px;
+    }
+
+
+    .user-details p {
+      margin: 3px 0;
+      color: #77768a;
+      font-size: 13px;
+    }
+
+
+    .user-details p span {
+      color: #343346;
+      font-weight: 700;
+    }
+
+
+    /* =====================================
+       PACKAGE TITLE
+    ===================================== */
+
+    .packages-title {
+      margin: 0 0 18px;
+      font-size: 22px;
+      color: #171827;
+    }
+
+
+    /* =====================================
+       PACKAGE GRID
+    ===================================== */
+
+    .packages-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+      gap: 18px;
+    }
+
+
+    /* =====================================
+       PACKAGE CARD
+    ===================================== */
+
+    .package-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e7e7ef;
+      border-radius: 20px;
+      padding: 24px 18px 20px;
+      text-align: center;
+      min-height: 250px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      box-shadow:
+        0 10px 28px rgba(25, 23, 52, 0.055);
+
+      transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+    }
+
+
+    .package-card:hover {
+      transform: translateY(-5px);
+
+      border-color: #d8d3ff;
+
+      box-shadow:
+        0 18px 38px rgba(108,92,231,0.13);
+    }
+
+
+    /* =====================================
+       COIN ICON / RED WEBP IMAGE
+    ===================================== */
+
+    .coin-icon {
+      width: 58px;
+      height: 58px;
+
+      border-radius: 50%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      overflow: hidden;
+
+      background:
+        linear-gradient(
+          135deg,
+          #fff4c7,
+          #ffd96a
+        );
+
+      box-shadow:
+        inset 0 1px 3px rgba(255,255,255,0.9),
+        0 7px 16px rgba(220,170,40,0.16);
+
+      margin-bottom: 13px;
+    }
+
+
+    .coin-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
+    }
+
+
+    /* =====================================
+       COIN AMOUNT
+    ===================================== */
+
+    .package-coins {
+      font-size: 22px;
+      font-weight: 850;
+      color: #171827;
+      line-height: 1.2;
+    }
+
+
+    .package-label {
+      margin-top: 4px;
+      color: #8a8999;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+
+    /* =====================================
+       PRICE
+    ===================================== */
+
+    .package-price {
+      margin-top: 14px;
+      font-size: 19px;
+      font-weight: 850;
+      color: #6c5ce7;
+    }
+
+
+    /* =====================================
+       PURCHASE BUTTON
+    ===================================== */
+
+    .package-btn {
+      width: 100%;
+      margin-top: auto;
+      padding: 12px 14px;
+
+      border: 0;
+      border-radius: 11px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #6c5ce7,
+          #806fff
+        );
+
+      color: white;
+
+      font-size: 13px;
+      font-weight: 800;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 7px 17px rgba(108,92,231,0.20);
+
+      transition: 0.2s;
+    }
+
+
+    .package-btn:hover {
+      transform: translateY(-1px);
+
+      box-shadow:
+        0 10px 22px rgba(108,92,231,0.28);
+    }
+
+
+    .package-btn:active {
+      transform: translateY(1px);
+    }
+
+
+    /* =====================================
+       POPULAR CARD
+    ===================================== */
+
+    .package-card.popular {
+      border: 2px solid #7666ee;
+      padding: 23px 17px 19px;
+    }
+
+
+    .popular-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+
+      padding: 5px 8px;
+
+      border-radius: 7px;
+
+      background: #edeaff;
+      color: #6555db;
+
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+
+    /* =====================================
+       FOOTER
+    ===================================== */
+
+    .dashboard-footer {
+      padding: 22px;
+      text-align: center;
+
+      color: #9291a0;
+      font-size: 12px;
+
+      border-top: 1px solid #e7e8ef;
+      background: #ffffff;
+    }
+
+
+    /* =====================================
+       TABLET
+    ===================================== */
+
+    @media (max-width: 1050px) {
+
+      .packages-grid {
+        grid-template-columns:
+          repeat(3, minmax(0, 1fr));
+      }
+
+    }
+
+
+    /* =====================================
+       MOBILE
+    ===================================== */
+
+    @media (max-width: 720px) {
+
+      .dashboard-header {
+        padding: 0 4%;
+      }
+
+
+      .dashboard-main {
+        width: 92%;
+        padding-top: 30px;
+      }
+
+
+      .dashboard-welcome h1 {
+        font-size: 26px;
+      }
+
+
+      .packages-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+
+        gap: 13px;
+      }
+
+
+      .package-card {
+        min-height: 235px;
+        padding: 20px 13px 16px;
+        border-radius: 16px;
+      }
+
+
+      .package-card.popular {
+        padding: 19px 12px 15px;
+      }
+
+
+      .coin-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 25px;
+      }
+
+
+      .package-coins {
+        font-size: 18px;
+      }
+
+
+      .package-price {
+        font-size: 17px;
+      }
+
+    }
+
+
+    /* =====================================
+       SMALL MOBILE
+    ===================================== */
+
+    @media (max-width: 420px) {
+
+      .dashboard-brand {
+        font-size: 16px;
+      }
+
+
+      .dashboard-logo {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+      }
+
+
+      .dashboard-home {
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+
+      .dashboard-welcome h1 {
+        font-size: 23px;
+      }
+
+
+      .user-card {
+        padding: 18px;
+        border-radius: 17px;
+      }
+
+
+      .user-avatar {
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+      }
+
+
+      .packages-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+
+      .package-card {
+        min-height: 220px;
+      }
+
+
+      .package-coins {
+        font-size: 16px;
+      }
+
+
+      .package-price {
+        font-size: 15px;
+      }
+
+
+      .package-btn {
+        padding: 10px 8px;
+        font-size: 12px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <div class="dashboard-page">
+
+
+    <!-- =================================
+         HEADER
+    ================================== -->
+
+    <header class="dashboard-header">
+
+      <div class="dashboard-brand">
+
+        <div class="dashboard-logo">
+
+          <img
+            src="banner.jpg"
+            alt="Coin Purchase"
+          >
+
+        </div>
+
+        <span>
+          Coin Purchase
+        </span>
+
+      </div>
+
+
+      <a
+        href="coin.html"
+        class="dashboard-home"
+      >
+        ← Home
+      </a>
+
+    </header>
+
+
+
+    <!-- =================================
+         MAIN
+    ================================== -->
+
+    <main class="dashboard-main">
+
+
+      <!-- WELCOME -->
+
+      <section class="dashboard-welcome">
+
+        <h1>
+
+          Welcome,
+          <span id="welcomeName">
+            User
+          </span>
+
+        </h1>
+
+
+        <p>
+          Select a Coin package for your account.
+        </p>
+
+      </section>
+
+
+
+      <!-- =================================
+           USER CARD
+      ================================== -->
+
+      <section class="user-card">
+
+        <div class="user-details">
+
+
+          <div
+            class="user-avatar"
+            id="userAvatar"
+          >
+
+            <img
+              src="banner.jpg"
+              alt="User"
+            >
+
+          </div>
+
+
+          <div>
+
+            <h3 id="dashboardName">
+              User
+            </h3>
+
+
+            <p>
+              User ID:
+              <span id="dashboardId">
+                —
+              </span>
+            </p>
+
+
+            <p>
+              Date:
+              <span id="dashboardDate">
+                —
+              </span>
+            </p>
+
+
+            <p>
+              Time:
+              <span id="dashboardTime">
+                —
+              </span>
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- =================================
+           PACKAGE TITLE
+      ================================== -->
+
+      <h2 class="packages-title">
+        Coin Packages
+      </h2>
+
+
+
+      <!-- =================================
+           PACKAGE GRID
+      ================================== -->
+
+      <div class="packages-grid">
+
+
+        <!-- 50,000 -->
+
+        <div class="package-card">
+
+          <div class="coin-icon">
+            <img src="red.webp" alt="Coin">
+          </div>
+
+          <div class="package-coins">
+            50,000
+          </div>
+
+          <div class="package-label">
+            Coins
+          </div>
+
+          <div class="package-price">
+            Rs. 3000
+          </div>
+
+          <button
+            class="package-btn"
+            onclick="selectPackage('50,000','3000')"
+          >
+            Purchase
+          </button>
+
+        </div>
+
+
+
+        <!-- 100,000 -->
+
+        <div class="package-card">
+
+          <div class="coin-icon">
+            <img src="red.webp" alt="Coin">
+          </div>
+
+          <div class="package-coins">
+            100,000
+          </div>
+
+          <div class="package-label">
+            Coins
+          </div>
+
+          <div class="package-price">
+            Rs. 5000
+          </div>
+
+          <button
+            class="package-btn"
+            onclick="selectPackage('100,000','5000')"
+          >
+            Purchase
+          </button>
+
+        </div>
+
+
+
+        <!-- 160,000 -->
+
+        <div class="package-card popular">
+
+          <div class="popular-badge">
+            POPULAR
+          </div>
+
+          <div class="coin-icon">
+            <img src="red.webp" alt="Coin">
+          </div>
+
+          <div class="package-coins">
+            160,000
+          </div>
+
+          <div class="package-label">
+            Coins
+          </div>
+
+          <div class="package-price">
+            Rs. 8,000
+          </div>
+
+          <button
+            class="package-btn"
+            onclick="selectPackage('160,000','8000')"
+          >
+            Purchase
+          </button>
+
+        </div>
+
+
+
+        <!-- 220,000 -->
+
+        <div class="package-card">
+
+          <div class="coin-icon">
+            <img src="red.webp" alt="Coin">
+          </div>
+
+          <div class="package-coins">
+            220,000
+          </div>
+
+          <div class="package-label">
+            Coins
+          </div>
+
+          <div class="package-price">
+            Rs. 12,000
+          </div>
+
+          <button
+            class="package-btn"
+            onclick="selectPackage('220,000','12000')"
+          >
+            Purchase
+          </button>
+
+        </div>
+
+
+
+        <!-- 300,000 -->
+
+        <div class="package-card">
+
+          <div class="coin-icon">
+            <img src="red.webp" alt="Coin">
+          </div>
+
+          <div class="package-coins">
+            300,000
+          </div>
+
+          <div class="package-label">
+            Coins
+          </div>
+
+          <div class="package-price">
+            Rs. 15,500
+          </div>
+
+          <button
+            class="package-btn"
+            onclick="selectPackage('300,000','15500')"
+          >
+            Purchase
+          </button>
+
+        </div>
+
+
+
+        <!-- 350,000 -->
+
+        <div class="package-card">
+
+          <div class="coin-icon">
+            <img src="red.webp" alt="Coin">
+          </div>
+
+          <div class="package-coins">
+            350,000
+          </div>
+
+          <div class="package-label">
+            Coins
+          </div>
+
+          <div class="package-price">
+            Rs. 18,500
+          </div>
+
+          <button
+            class="package-btn"
+            onclick="selectPackage('350,000','18500')"
+          >
+            Purchase
+          </button>
+
+        </div>
+
+
+
+        <!-- 400,000 -->
+
+        <div class="package-card">
+
+          <div class="coin-icon">
+            <img src="red.webp" alt="Coin">
+          </div>
+
+          <div class="package-coins">
+            400,000
+          </div>
+
+          <div class="package-label">
+            Coins
+          </div>
+
+          <div class="package-price">
+            Rs. 22,000
+          </div>
+
+          <button
+            class="package-btn"
+            onclick="selectPackage('400,000','22000')"
+          >
+            Purchase
+          </button>
+
+        </div>
+
+
+
+        <!-- 500,000 -->
+
+        <div class="package-card popular">
+
+          <div class="popular-badge">
+            BEST VALUE
+          </div>
+
+          <div class="coin-icon">
+            <img src="red.webp" alt="Coin">
+          </div>
+
+          <div class="package-coins">
+            500,000
+          </div>
+
+          <div class="package-label">
+            Coins
+          </div>
+
+          <div class="package-price">
+            Rs. 28,000
+          </div>
+
+          <button
+            class="package-btn"
+            onclick="selectPackage('500,000','28000')"
+          >
+            Purchase
+          </button>
+
+        </div>
+
+
+
+        <!-- 750,000 -->
+
+        <div class="package-card">
+
+          <div class="coin-icon">
+            <img src="red.webp" alt="Coin">
+          </div>
+
+          <div class="package-coins">
+            750,000
+          </div>
+
+          <div class="package-label">
+            Coins
+          </div>
+
+          <div class="package-price">
+            Rs. 35,000
+          </div>
+
+          <button
+            class="package-btn"
+            onclick="selectPackage('750,000','35000')"
+          >
+            Purchase
+          </button>
+
+        </div>
+
+
+
+        <!-- 1,000,000 -->
+
+        <div class="package-card">
+
+          <div class="coin-icon">
+            <img src="red.webp" alt="Coin">
+          </div>
+
+          <div class="package-coins">
+            1,000,000
+          </div>
+
+          <div class="package-label">
+            Coins
+          </div>
+
+          <div class="package-price">
+            Rs. 50,000
+          </div>
+
+          <button
+            class="package-btn"
+            onclick="selectPackage('1,000,000','50000')"
+          >
+            Purchase
+          </button>
+
+        </div>
+
+
+
+        <!-- 2,500,000 -->
+
+        <div class="package-card">
+
+          <div class="coin-icon">
+            <img src="red.webp" alt="Coin">
+          </div>
+
+          <div class="package-coins">
+            2,500,000
+          </div>
+
+          <div class="package-label">
+            Coins
+          </div>
+
+          <div class="package-price">
+            Rs. 70,000
+          </div>
+
+          <button
+            class="package-btn"
+            onclick="selectPackage('2,500,000','70000')"
+          >
+            Purchase
+          </button>
+
+        </div>
+
+
+
+        <!-- 5,000,000 -->
+
+        <div class="package-card">
+
+          <div class="coin-icon">
+            <img src="red.webp" alt="Coin">
+          </div>
+
+          <div class="package-coins">
+            5,000,000
+          </div>
+
+          <div class="package-label">
+            Coins
+          </div>
+
+          <div class="package-price">
+            Rs. 130,000
+          </div>
+
+          <button
+            class="package-btn"
+            onclick="selectPackage('5,000,000','130000')"
+          >
+            Purchase
+          </button>
+
+        </div>
+
+
+      </div>
+
+    </main>
+
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer class="dashboard-footer">
+
+      Copyright @ 2021 WEJOY PTE.LTD. All Rights Reserved.
+
+    </footer>
+
+  </div>
+
+
+
+  <!-- =================================
+       JAVASCRIPT
+  ================================== -->
+
+  <script>
+
+
+    // =================================
+    // GET CURRENT USER
+    // =================================
+
+    const savedUser =
+      localStorage.getItem(
+        "currentUser"
+      );
+
+
+    // No user
+    if (!savedUser) {
+
+      window.location.href =
+        "coin.html";
+
+
+    }
+
+
+    else {
+
+      try {
+
+        const currentUser =
+          JSON.parse(
+            savedUser
+          );
+
+
+        const name =
+          currentUser.name || "User";
+
+
+        const id =
+          currentUser.id || "—";
+
+
+        // =================================
+        // NAME
+        // =================================
+
+        document.getElementById(
+          "welcomeName"
+        ).textContent =
+          name;
+
+
+        document.getElementById(
+          "dashboardName"
+        ).textContent =
+          name;
+
+
+        // =================================
+        // ID
+        // =================================
+
+        document.getElementById(
+          "dashboardId"
+        ).textContent =
+          id;
+
+
+        // =================================
+        // AVATAR
+        // =================================
+
+        // Banner image is now shown here,
+        // so no Y/initial is inserted.
+
+
+        // =================================
+        // DATE + TIME
+        // =================================
+
+        let dateObject;
+
+
+        if (currentUser.selectedAt) {
+
+          dateObject =
+            new Date(
+              currentUser.selectedAt
+            );
+
+        }
+
+        else {
+
+          dateObject =
+            new Date();
+
+
+          currentUser.selectedAt =
+            dateObject.toISOString();
+
+
+          localStorage.setItem(
+            "currentUser",
+            JSON.stringify(
+              currentUser
+            )
+          );
+
+        }
+
+
+        const date =
+          dateObject.toLocaleDateString(
+            "en-PK",
+            {
+              day: "2-digit",
+              month: "short",
+              year: "numeric"
+            }
+          );
+
+
+        const time =
+          dateObject.toLocaleTimeString(
+            "en-PK",
+            {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit"
+            }
+          );
+
+
+        document.getElementById(
+          "dashboardDate"
+        ).textContent =
+          date;
+
+
+        document.getElementById(
+          "dashboardTime"
+        ).textContent =
+          time;
+
+
+      }
+
+      catch (error) {
+
+        localStorage.removeItem(
+          "currentUser"
+        );
+
+        window.location.href =
+          "coin.html";
+
+      }
+
+    }
+
+
+
+    // =================================
+    // SELECT PACKAGE
+    // =================================
+
+    function selectPackage(
+      coins,
+      price
+    ) {
+
+
+      // Check User
+      const userData =
+        localStorage.getItem(
+          "currentUser"
+        );
+
+
+      if (!userData) {
+
+        window.location.href =
+          "coin.html";
+
+        return;
+
+      }
+
+
+      // =================================
+      // Save Selected Package
+      // =================================
+
+      const selectedPackage = {
+
+        coins: coins,
+
+        price: price
+
+      };
+
+
+      localStorage.setItem(
+        "selectedPackage",
+        JSON.stringify(
+          selectedPackage
+        )
+      );
+
+
+      // =================================
+      // Go To Payment
+      // =================================
+
+      window.location.href =
+        "payment2.html";
+
+    }
+
+
+  </script>
+
+</body>
+
+</html>

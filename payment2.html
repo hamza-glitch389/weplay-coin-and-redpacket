@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Payment - Coin Purchase Demo</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    /* ================================
+       PAYMENT PAGE
+    ================================= */
+
+    .payment-page {
+      min-height: 100vh;
+
+      background:
+        radial-gradient(
+          circle at top right,
+          rgba(108, 92, 231, 0.12),
+          transparent 35%
+        ),
+        #f5f7fb;
+
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    /* ================================
+       HEADER
+    ================================= */
+
+    .payment-header {
+      min-height: 72px;
+      padding: 0 6%;
+
+      background: rgba(255,255,255,.97);
+
+      border-bottom: 1px solid #e8eaf2;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      position: sticky;
+      top: 0;
+      z-index: 20;
+
+      backdrop-filter: blur(12px);
+    }
+
+
+    .payment-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      font-size: 19px;
+      font-weight: 800;
+      color: #171827;
+    }
+
+
+    /* ================================
+       HEADER BANNER
+    ================================= */
+
+    .payment-logo {
+      width: 42px;
+      height: 42px;
+
+      min-width: 42px;
+
+      border-radius: 13px;
+
+      overflow: hidden;
+
+      background:
+        linear-gradient(
+          135deg,
+          #6c5ce7,
+          #8e7dff
+        );
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      box-shadow:
+        0 8px 20px rgba(108,92,231,.22);
+    }
+
+
+    .payment-logo img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+    }
+
+
+    .payment-back {
+      text-decoration: none;
+
+      color: #5d5b70;
+
+      font-size: 14px;
+      font-weight: 700;
+
+      padding: 10px 16px;
+
+      border-radius: 10px;
+
+      transition: .2s;
+    }
+
+
+    .payment-back:hover {
+      background: #f0efff;
+      color: #6c5ce7;
+    }
+
+
+    /* ================================
+       MAIN
+    ================================= */
+
+    .payment-main {
+      flex: 1;
+
+      width: min(900px, 92%);
+
+      margin: 0 auto;
+
+      padding: 42px 0 60px;
+    }
+
+
+    .payment-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+
+    /* ================================
+       USER CARD
+    ================================= */
+
+    .payment-user-card {
+      background: #fff;
+
+      border: 1px solid #e7e7ef;
+
+      border-radius: 20px;
+
+      padding: 23px;
+
+      display: flex;
+      align-items: center;
+
+      gap: 17px;
+
+      box-shadow:
+        0 12px 35px rgba(27,25,55,.06);
+    }
+
+
+    /* ================================
+       USER BANNER IMAGE
+    ================================= */
+
+    .payment-avatar {
+      width: 60px;
+      height: 60px;
+      min-width: 60px;
+
+      border-radius: 17px;
+
+      overflow: hidden;
+
+      background:
+        linear-gradient(
+          135deg,
+          #6c5ce7,
+          #8e7dff
+        );
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      box-shadow:
+        0 8px 20px rgba(108,92,231,.15);
+    }
+
+
+    .payment-avatar img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+    }
+
+
+    .payment-user-info h2 {
+      margin: 0 0 9px;
+
+      color: #171827;
+
+      font-size: 20px;
+    }
+
+
+    .payment-user-info p {
+      margin: 4px 0;
+
+      color: #77768a;
+
+      font-size: 13px;
+    }
+
+
+    .payment-user-info strong {
+      color: #343346;
+    }
+
+
+    /* ================================
+       PACKAGE CARD
+    ================================= */
+
+    .payment-card {
+      background: #fff;
+
+      border: 1px solid #e7e7ef;
+
+      border-radius: 20px;
+
+      padding: 24px;
+
+      box-shadow:
+        0 10px 28px rgba(25,23,52,.055);
+    }
+
+
+    .payment-card h2 {
+      margin: 0 0 18px;
+
+      color: #171827;
+
+      font-size: 19px;
+    }
+
+
+    .selected-package {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+
+      padding: 18px;
+
+      border-radius: 15px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #f8f7ff,
+          #f3f1ff
+        );
+
+      border: 1px solid #e5e1ff;
+    }
+
+
+    .selected-coin {
+      width: 62px;
+      height: 62px;
+      min-width: 62px;
+
+      border-radius: 50%;
+
+      background:
+        linear-gradient(
+          135deg,
+          #fff4c7,
+          #ffd96a
+        );
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 30px;
+
+      overflow: hidden;
+    }
+
+
+    .selected-coin img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+      border-radius: 50%;
+    }
+
+
+    .selected-coins {
+      font-size: 22px;
+      font-weight: 850;
+
+      color: #171827;
+    }
+
+
+    .selected-price {
+      margin-top: 5px;
+
+      font-size: 18px;
+      font-weight: 850;
+
+      color: #6c5ce7;
+    }
+
+
+    /* ================================
+       PAYMENT METHODS
+    ================================= */
+
+    .payment-methods-title {
+      margin-bottom: 18px;
+    }
+
+
+    .payment-methods-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap: 14px;
+    }
+
+
+    .payment-option {
+      position: relative;
+
+      background: #fff;
+
+      border: 1px solid #e6e6ee;
+
+      border-radius: 17px;
+
+      padding: 20px 16px;
+
+      cursor: pointer;
+
+      text-align: center;
+
+      transition:
+        transform .2s,
+        border-color .2s,
+        box-shadow .2s;
+
+      box-shadow:
+        0 7px 20px rgba(25,23,52,.04);
+    }
+
+
+    .payment-option:hover {
+      transform: translateY(-3px);
+
+      border-color: #bdb5ff;
+
+      box-shadow:
+        0 14px 30px rgba(108,92,231,.11);
+    }
+
+
+    .payment-option.selected {
+      border: 2px solid #6c5ce7;
+
+      background: #faf9ff;
+
+      box-shadow:
+        0 12px 30px rgba(108,92,231,.13);
+    }
+
+
+    .payment-option-icon {
+      width: 55px;
+      height: 55px;
+
+      margin: 0 auto 12px;
+
+      border-radius: 15px;
+
+      background: #f0efff;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 27px;
+
+      overflow: hidden;
+    }
+
+
+    /* PAYMENT CARD IMAGES */
+
+    .payment-option-icon img {
+      width: 72%;
+      height: 72%;
+
+      object-fit: contain;
+
+      display: block;
+    }
+
+
+    .payment-option h3 {
+      margin: 0;
+
+      font-size: 15px;
+
+      color: #252437;
+    }
+
+
+    .payment-option p {
+      margin: 6px 0 0;
+
+      font-size: 11px;
+
+      color: #8b899a;
+
+      line-height: 1.4;
+    }
+
+
+    .selected-check {
+      position: absolute;
+
+      top: 9px;
+      right: 9px;
+
+      width: 22px;
+      height: 22px;
+
+      border-radius: 50%;
+
+      background: #6c5ce7;
+
+      color: #fff;
+
+      display: none;
+
+      align-items: center;
+      justify-content: center;
+
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+
+    .payment-option.selected .selected-check {
+      display: flex;
+    }
+
+
+    /* ================================
+       SMALL DEMO RESULT CORNER BUTTON
+    ================================= */
+
+    .demo-corner-control {
+      position: fixed;
+
+      right: 14px;
+      bottom: 14px;
+
+      z-index: 9999;
+    }
+
+
+    .demo-arrow-btn {
+      width: 32px;
+      height: 32px;
+
+      border: 1px solid #deddea;
+
+      border-radius: 50%;
+
+      background: rgba(255,255,255,.96);
+
+      color: #6c5ce7;
+
+      font-size: 16px;
+      font-weight: 900;
+
+      cursor: pointer;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      box-shadow:
+        0 5px 15px rgba(25,23,52,.12);
+
+      transition: .2s;
+    }
+
+
+    .demo-arrow-btn:hover {
+      background: #f5f2ff;
+
+      transform: translateY(-1px);
+    }
+
+
+    .demo-result-popup {
+      position: absolute;
+
+      right: 0;
+      bottom: 40px;
+
+      width: 210px;
+
+      padding: 13px;
+
+      border-radius: 13px;
+
+      background: #fff;
+
+      border: 1px solid #e5e4ed;
+
+      box-shadow:
+        0 10px 30px rgba(25,23,52,.15);
+    }
+
+
+    .demo-popup-title {
+      color: #252437;
+
+      font-size: 11px;
+      font-weight: 800;
+
+      margin-bottom: 9px;
+    }
+
+
+    .demo-popup-row {
+      display: flex;
+
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 8px;
+    }
+
+
+    .demo-result-text {
+      color: #555367;
+
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+
+    /* ================================
+       FAILURE REASON
+    ================================= */
+
+    .demo-reason-box {
+      margin-top: 12px;
+    }
+
+
+    .demo-reason-label {
+      display: block;
+
+      margin-bottom: 6px;
+
+      color: #555367;
+
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+
+    .demo-reason-input {
+      width: 100%;
+
+      min-height: 36px;
+
+      padding: 8px 9px;
+
+      border: 1px solid #deddea;
+
+      border-radius: 8px;
+
+      background: #fafaff;
+
+      color: #252437;
+
+      font-family: Arial, Helvetica, sans-serif;
+
+      font-size: 10px;
+
+      outline: none;
+
+      resize: vertical;
+
+      transition: .2s;
+    }
+
+
+    .demo-reason-input:focus {
+      border-color: #8e7dff;
+
+      background: #fff;
+
+      box-shadow:
+        0 0 0 3px rgba(108,92,231,.08);
+    }
+
+
+    .demo-reason-input::placeholder {
+      color: #a5a3b2;
+    }
+
+
+    .demo-reason-save {
+      width: 100%;
+
+      margin-top: 7px;
+
+      padding: 7px 9px;
+
+      border: none;
+
+      border-radius: 8px;
+
+      background: #6c5ce7;
+
+      color: #fff;
+
+      font-size: 10px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+
+      transition: .2s;
+    }
+
+
+    .demo-reason-save:hover {
+      background: #5b4bd5;
+    }
+
+
+    .demo-reason-saved {
+      display: block;
+
+      min-height: 12px;
+
+      margin-top: 5px;
+
+      color: #10a875;
+
+      font-size: 9px;
+
+      font-weight: 700;
+
+      text-align: center;
+    }
+
+
+    /* MINI TOGGLE */
+
+    .mini-result-switch {
+      position: relative;
+
+      width: 34px;
+      height: 19px;
+
+      flex-shrink: 0;
+    }
+
+
+    .mini-result-switch input {
+      opacity: 0;
+
+      width: 0;
+      height: 0;
+    }
+
+
+    .mini-result-slider {
+      position: absolute;
+
+      inset: 0;
+
+      background: #d8d8e2;
+
+      border-radius: 999px;
+
+      cursor: pointer;
+
+      transition: .2s;
+    }
+
+
+    .mini-result-slider::before {
+      content: "";
+
+      position: absolute;
+
+      width: 13px;
+      height: 13px;
+
+      left: 3px;
+      top: 3px;
+
+      border-radius: 50%;
+
+      background: #fff;
+
+      box-shadow:
+        0 1px 4px rgba(0,0,0,.2);
+
+      transition: .2s;
+    }
+
+
+    .mini-result-switch input:checked
+    + .mini-result-slider {
+      background: #10b981;
+    }
+
+
+    .mini-result-switch input:checked
+    + .mini-result-slider::before {
+      transform: translateX(15px);
+    }
+
+
+    /* ================================
+       DEMO NOTICE
+    ================================= */
+
+    .demo-notice {
+      margin-top: 18px;
+
+      padding: 14px 16px;
+
+      border-radius: 12px;
+
+      background: #fff9e8;
+
+      border: 1px solid #f2e1a5;
+
+      color: #78631d;
+
+      font-size: 12px;
+
+      line-height: 1.5;
+    }
+
+
+    /* ================================
+       CONTINUE BUTTON
+    ================================= */
+
+    .demo-pay-btn {
+      width: 100%;
+
+      margin-top: 17px;
+
+      padding: 14px;
+
+      border: none;
+
+      border-radius: 12px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #6c5ce7,
+          #806fff
+        );
+
+      color: #fff;
+
+      font-size: 14px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 8px 20px rgba(108,92,231,.22);
+
+      transition: .2s;
+    }
+
+
+    .demo-pay-btn:hover {
+      transform: translateY(-1px);
+
+      box-shadow:
+        0 11px 25px rgba(108,92,231,.28);
+    }
+
+
+    .demo-pay-btn:active {
+      transform: translateY(0);
+    }
+
+
+    /* ================================
+       FOOTER
+    ================================= */
+
+    .payment-footer {
+      padding: 22px;
+
+      text-align: center;
+
+      color: #9291a0;
+
+      font-size: 12px;
+
+      border-top: 1px solid #e7e8ef;
+
+      background: #fff;
+    }
+
+
+    /* ================================
+       TABLET
+    ================================= */
+
+    @media (max-width: 800px) {
+
+      .payment-methods-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+      }
+
+    }
+
+
+    /* ================================
+       MOBILE
+    ================================= */
+
+    @media (max-width: 520px) {
+
+      .payment-header {
+        padding: 0 4%;
+      }
+
+
+      .payment-brand {
+        font-size: 16px;
+      }
+
+
+      .payment-logo {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+      }
+
+
+      .payment-back {
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+
+
+      .payment-main {
+        width: 92%;
+        padding-top: 28px;
+      }
+
+
+      .payment-user-card {
+        padding: 18px;
+      }
+
+
+      .payment-avatar {
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+      }
+
+
+      .payment-methods-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+      }
+
+
+      .payment-option {
+        padding: 17px 10px;
+      }
+
+
+      .payment-option-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+      }
+
+
+      .payment-option h3 {
+        font-size: 13px;
+      }
+
+
+      .payment-option p {
+        font-size: 10px;
+      }
+
+
+      .demo-corner-control {
+        right: 10px;
+        bottom: 10px;
+      }
+
+
+      .demo-result-popup {
+        width: 200px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <div class="payment-page">
+
+
+    <!-- ================================
+         HEADER
+    ================================= -->
+
+    <header class="payment-header">
+
+      <div class="payment-brand">
+
+        <div class="payment-logo">
+
+          <img
+            src="banner.jpg"
+            alt="Coin Purchase"
+          >
+
+        </div>
+
+        <span>
+        Coin Purchase
+        </span>
+
+      </div>
+
+
+      <a
+        href="dashboard2.html"
+        class="payment-back"
+      >
+        ← Dashboard
+      </a>
+
+    </header>
+
+
+
+    <!-- ================================
+         MAIN
+    ================================= -->
+
+    <main class="payment-main">
+
+      <div class="payment-container">
+
+
+        <!-- ================================
+             USER
+        ================================= -->
+
+        <div class="payment-user-card">
+
+          <div
+            class="payment-avatar"
+            id="paymentAvatar"
+          >
+
+            <img
+              src="banner.jpg"
+              alt="User"
+            >
+
+          </div>
+
+
+          <div class="payment-user-info">
+
+            <h2 id="paymentName">
+              Loading...
+            </h2>
+
+
+            <p>
+              User ID:
+              <strong id="paymentId">
+                —
+              </strong>
+            </p>
+
+
+            <p>
+              Date:
+              <strong id="paymentDate">
+                —
+              </strong>
+            </p>
+
+
+            <p>
+              Time:
+              <strong id="paymentTime">
+                —
+              </strong>
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- ================================
+             SELECTED PACKAGE
+        ================================= -->
+
+        <div class="payment-card">
+
+          <h2>
+            Selected Package
+          </h2>
+
+
+          <div class="selected-package">
+
+            <div class="selected-coin">
+
+              <img
+                src="red.webp"
+                alt="Coins"
+              >
+
+            </div>
+
+
+            <div>
+
+              <div
+                class="selected-coins"
+                id="selectedCoins"
+              >
+                —
+              </div>
+
+
+              <div
+                class="selected-price"
+                id="selectedPrice"
+              >
+                Rs. —
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- ================================
+             PAYMENT METHODS
+        ================================= -->
+
+        <div class="payment-card">
+
+          <h2 class="payment-methods-title">
+            Select Payment Method
+          </h2>
+
+
+          <div class="payment-methods-grid">
+
+
+            <!-- CARD -->
+
+            <div
+              class="payment-option selected"
+              onclick="selectPayment(this, 'Card Payment')"
+            >
+
+              <div class="selected-check">
+                ✓
+              </div>
+
+              <div class="payment-option-icon">
+
+                <img
+                  src="visa.png"
+                  alt="Visa Card"
+                >
+
+              </div>
+
+              <h3>
+                Card Payment
+              </h3>
+
+             
+
+            </div>
+
+
+
+            <!-- JAZZCASH -->
+
+            <div
+              class="payment-option"
+              onclick="selectPayment(this, 'JazzCash')"
+            >
+
+              <div class="selected-check">
+                ✓
+              </div>
+
+              <div class="payment-option-icon">
+
+                <img
+                  src="jazzcash.png"
+                  alt="JazzCash"
+                >
+
+              </div>
+
+              <h3>
+                JazzCash
+              </h3>
+
+             
+
+            </div>
+
+
+
+            <!-- EASYPAISA -->
+
+            <div
+              class="payment-option"
+              onclick="selectPayment(this, 'Easypaisa')"
+            >
+
+              <div class="selected-check">
+                ✓
+              </div>
+
+              <div class="payment-option-icon">
+
+                <img
+                  src="easypaisa.webp"
+                  alt="Easypaisa"
+                >
+
+              </div>
+
+              <h3>
+                Easypaisa
+              </h3>
+
+              
+
+            </div>
+
+
+
+            <!-- BANK -->
+
+            <div
+              class="payment-option"
+              onclick="selectPayment(this, 'Local Bank Transfer')"
+            >
+
+              <div class="selected-check">
+                ✓
+              </div>
+
+              <div class="payment-option-icon">
+
+                <img
+                  src="bank.png"
+                  alt="Local Bank Transfer"
+                >
+
+              </div>
+
+              <h3>
+                Local Bank Transfer
+              </h3>
+
+
+            </div>
+
+
+
+            <!-- WALLET -->
+
+            <div
+              class="payment-option"
+              onclick="selectPayment(this, 'Google Pay')"
+            >
+
+              <div class="selected-check">
+                ✓
+              </div>
+
+              <div class="payment-option-icon">
+
+                <img
+                  src="demowallet.webp"
+                  alt="Google Pay"
+                >
+
+              </div>
+
+              <h3>
+Google Pay              </h3>
+
+          
+
+            </div>
+
+
+
+            <!-- USDT -->
+
+            <div
+              class="payment-option"
+              onclick="selectPayment(this, 'USDT TRC 20')"
+            >
+
+              <div class="selected-check">
+                ✓
+              </div>
+
+              <div class="payment-option-icon">
+
+                <img
+                  src="usdtdemo.png"
+                  alt="USDT TRC 20"
+                >
+
+              </div>
+
+              <h3>
+                USDT TRC 20
+              </h3>
+
+             
+            </div>
+
+
+          </div>
+
+
+
+          <!-- ================================
+               SMALL DEMO RESULT BUTTON
+          ================================= -->
+
+          <div class="demo-corner-control">
+
+            <button
+              type="button"
+              class="demo-arrow-btn"
+              onclick="toggleDemoResultMenu()"
+              aria-label="Demo payment result settings"
+            >
+              ↑
+            </button>
+
+
+            <div
+              class="demo-result-popup hidden"
+              id="demoResultPopup"
+            >
+
+              <div class="demo-popup-title">
+                Demo Result
+              </div>
+
+
+              <div class="demo-popup-row">
+
+                <span
+                  class="demo-result-text"
+                  id="demoResultText"
+                >
+                  ON • Success
+                </span>
+
+
+                <label class="mini-result-switch">
+
+                  <input
+                    type="checkbox"
+                    id="paymentResultToggle"
+                    checked
+                    onchange="updatePaymentResult()"
+                  >
+
+                  <span class="mini-result-slider"></span>
+
+                </label>
+
+              </div>
+
+
+              <!-- FAILURE REASON INPUT -->
+
+              <div class="demo-reason-box">
+
+                <label
+                  class="demo-reason-label"
+                  for="demoFailureReason"
+                >
+                  Failure Reason
+                </label>
+
+
+                <textarea
+                  id="demoFailureReason"
+                  class="demo-reason-input"
+                  maxlength="150"
+                  placeholder="Write failure reason..."
+                ></textarea>
+
+
+                <button
+                  type="button"
+                  class="demo-reason-save"
+                  onclick="saveFailureReason()"
+                >
+                  Save Reason
+                </button>
+
+
+                <span
+                  class="demo-reason-saved"
+                  id="demoReasonSaved"
+                ></span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- ================================
+               DEMO NOTICE
+          ================================= -->
+
+          <div class="demo-notice">
+
+            <strong>Note :</strong>
+       Confirm Your Deatails.
+
+          </div>
+
+
+
+          <!-- ================================
+               CONTINUE
+          ================================= -->
+
+          <button
+            class="demo-pay-btn"
+            type="button"
+            onclick="demoPayment()"
+          >
+            Continue Payment
+          </button>
+
+        </div>
+
+
+      </div>
+
+    </main>
+
+
+
+    <!-- ================================
+         FOOTER
+    ================================= -->
+
+    <footer class="payment-footer">
+Copyright @ 2021 WEJOY PTE.LTD. All Rights Reserved.</footer>
+
+
+  </div>
+
+
+
+  <script>
+
+    // =====================================
+    // CURRENT USER
+    // =====================================
+
+    const userData =
+      localStorage.getItem(
+        "currentUser"
+      );
+
+
+    if (!userData) {
+
+      window.location.href =
+        "name.html";
+
+    }
+
+    else {
+
+      try {
+
+        const user =
+          JSON.parse(
+            userData
+          );
+
+
+        const name =
+          user.name || "User";
+
+
+        const id =
+          user.id || "—";
+
+
+        // NAME
+
+        document.getElementById(
+          "paymentName"
+        ).textContent =
+          name;
+
+
+        // ID
+
+        document.getElementById(
+          "paymentId"
+        ).textContent =
+          id;
+
+
+        // AVATAR
+        // banner.jpg is already displayed
+        // here, so the old Y/initial is removed.
+
+
+        // =================================
+        // DATE + TIME
+        // =================================
+
+        let dateObject;
+
+
+        if (user.selectedAt) {
+
+          dateObject =
+            new Date(
+              user.selectedAt
+            );
+
+        }
+
+        else {
+
+          dateObject =
+            new Date();
+
+        }
+
+
+        const date =
+          dateObject.toLocaleDateString(
+            "en-PK",
+            {
+              day: "2-digit",
+              month: "short",
+              year: "numeric"
+            }
+          );
+
+
+        const time =
+          dateObject.toLocaleTimeString(
+            "en-PK",
+            {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit"
+            }
+          );
+
+
+        document.getElementById(
+          "paymentDate"
+        ).textContent =
+          date;
+
+
+        document.getElementById(
+          "paymentTime"
+        ).textContent =
+          time;
+
+
+      }
+
+      catch (error) {
+
+        localStorage.removeItem(
+          "currentUser"
+        );
+
+        window.location.href =
+          "name.html";
+
+      }
+
+    }
+
+
+
+    // =====================================
+    // SELECTED PACKAGE
+    // =====================================
+
+    const packageData =
+      localStorage.getItem(
+        "selectedPackage"
+      );
+
+
+    if (packageData) {
+
+      try {
+
+        const selected =
+          JSON.parse(
+            packageData
+          );
+
+
+        document.getElementById(
+          "selectedCoins"
+        ).textContent =
+          Number(
+            String(selected.coins)
+              .replace(/,/g, "")
+          ).toLocaleString() +
+          " Coins";
+
+
+        document.getElementById(
+          "selectedPrice"
+        ).textContent =
+          "Rs. " +
+          Number(
+            String(selected.price)
+              .replace(/,/g, "")
+          ).toLocaleString();
+
+
+      }
+
+      catch (error) {
+
+        document.getElementById(
+          "selectedCoins"
+        ).textContent =
+          "Package not selected";
+
+
+        document.getElementById(
+          "selectedPrice"
+        ).textContent =
+          "Rs. —";
+
+      }
+
+    }
+
+    else {
+
+      document.getElementById(
+        "selectedCoins"
+      ).textContent =
+        "No package selected";
+
+
+      document.getElementById(
+        "selectedPrice"
+      ).textContent =
+        "Rs. —";
+
+    }
+
+
+
+    // =====================================
+    // PAYMENT METHOD SELECT
+    // =====================================
+
+    function selectPayment(
+      element,
+      method
+    ) {
+
+      const allOptions =
+        document.querySelectorAll(
+          ".payment-option"
+        );
+
+
+      allOptions.forEach(
+        function(option) {
+
+          option.classList.remove(
+            "selected"
+          );
+
+        }
+      );
+
+
+      element.classList.add(
+        "selected"
+      );
+
+
+      localStorage.setItem(
+        "selectedPaymentMethod",
+        method
+      );
+
+    }
+
+
+
+    // =====================================
+    // SMALL DEMO RESULT MENU
+    // =====================================
+
+    function toggleDemoResultMenu() {
+
+      const popup =
+        document.getElementById(
+          "demoResultPopup"
+        );
+
+
+      popup.classList.toggle(
+        "hidden"
+      );
+
+    }
+
+
+
+    // =====================================
+    // RESULT TOGGLE
+    // =====================================
+
+    function updatePaymentResult() {
+
+      const toggle =
+        document.getElementById(
+          "paymentResultToggle"
+        );
+
+
+      const resultText =
+        document.getElementById(
+          "demoResultText"
+        );
+
+
+      if (toggle.checked) {
+
+        localStorage.setItem(
+          "demoPaymentResult",
+          "success"
+        );
+
+
+        resultText.textContent =
+          "ON • Success";
+
+      }
+
+      else {
+
+        localStorage.setItem(
+          "demoPaymentResult",
+          "failed"
+        );
+
+
+        resultText.textContent =
+          "OFF • Failed";
+
+      }
+
+    }
+
+
+
+    // =====================================
+    // SAVE FAILURE REASON
+    // =====================================
+
+    function saveFailureReason() {
+
+      const reasonInput =
+        document.getElementById(
+          "demoFailureReason"
+        );
+
+
+      const savedText =
+        document.getElementById(
+          "demoReasonSaved"
+        );
+
+
+      const reason =
+        reasonInput.value.trim();
+
+
+      if (reason === "") {
+
+        localStorage.setItem(
+          "demoFailureReason",
+          ""
+        );
+
+
+        savedText.textContent =
+          "Reason cleared.";
+
+        savedText.style.color =
+          "#8b899a";
+
+        return;
+
+      }
+
+
+      localStorage.setItem(
+        "demoFailureReason",
+        reason
+      );
+
+
+      savedText.textContent =
+        "✓ Reason saved";
+
+      savedText.style.color =
+        "#10a875";
+
+
+      setTimeout(function() {
+
+        savedText.textContent =
+          "";
+
+      }, 1800);
+
+    }
+
+
+
+    // =====================================
+    // CONTINUE PAYMENT
+    // =====================================
+
+    function demoPayment() {
+
+      const currentUser =
+        localStorage.getItem(
+          "currentUser"
+        );
+
+
+      const selectedPackage =
+        localStorage.getItem(
+          "selectedPackage"
+        );
+
+
+      // Required data check
+
+      if (
+        !currentUser ||
+        !selectedPackage
+      ) {
+
+        window.location.href =
+          "name.html";
+
+        return;
+
+      }
+
+
+      // Default payment method
+
+      if (
+        !localStorage.getItem(
+          "selectedPaymentMethod"
+        )
+      ) {
+
+        localStorage.setItem(
+          "selectedPaymentMethod",
+          "Card Payment"
+        );
+
+      }
+
+
+      // Get demo result
+
+      const result =
+        localStorage.getItem(
+          "demoPaymentResult"
+        ) || "success";
+
+
+      // Go to processing page
+
+      window.location.href =
+        "processing2.html";
+
+    }
+
+
+
+    // =====================================
+    // DEFAULT RESULT
+    // =====================================
+
+    if (
+      !localStorage.getItem(
+        "demoPaymentResult"
+      )
+    ) {
+
+      localStorage.setItem(
+        "demoPaymentResult",
+        "success"
+      );
+
+    }
+
+
+
+    // =====================================
+    // LOAD SAVED RESULT
+    // =====================================
+
+    const savedDemoResult =
+      localStorage.getItem(
+        "demoPaymentResult"
+      ) || "success";
+
+
+    const resultToggle =
+      document.getElementById(
+        "paymentResultToggle"
+      );
+
+
+    const resultText =
+      document.getElementById(
+        "demoResultText"
+      );
+
+
+    if (resultToggle) {
+
+      resultToggle.checked =
+        savedDemoResult === "success";
+
+    }
+
+
+    if (resultText) {
+
+      resultText.textContent =
+        savedDemoResult === "success"
+          ? "ON • Success"
+          : "OFF • Failed";
+
+    }
+
+
+
+    // =====================================
+    // LOAD SAVED FAILURE REASON
+    // =====================================
+
+    const savedFailureReason =
+      localStorage.getItem(
+        "demoFailureReason"
+      ) || "";
+
+
+    const failureReasonInput =
+      document.getElementById(
+        "demoFailureReason"
+      );
+
+
+    if (failureReasonInput) {
+
+      failureReasonInput.value =
+        savedFailureReason;
+
+    }
+
+  </script>
+
+
+</body>
+
+</html>

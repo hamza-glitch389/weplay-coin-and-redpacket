@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Password - Coin Purchase</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    body {
+      min-height: 100vh;
+
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+      background:
+        radial-gradient(
+          circle at top,
+          #172554 0%,
+          #0f172a 45%,
+          #020617 100%
+        );
+
+      color: #ffffff;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 20px;
+    }
+
+
+    .password-card {
+      width: 100%;
+      max-width: 420px;
+
+      background:
+        rgba(15, 23, 42, 0.96);
+
+      border:
+        1px solid rgba(255,255,255,.10);
+
+      border-radius: 24px;
+
+      padding: 35px 25px;
+
+      text-align: center;
+
+      box-shadow:
+        0 25px 70px rgba(0,0,0,.45);
+    }
+
+
+    /* ================================
+       LOGO
+    ================================= */
+
+    .logo {
+      width: 72px;
+      height: 72px;
+
+      margin: 0 auto 18px;
+
+      border-radius: 18px;
+
+      overflow: hidden;
+
+      background:
+        linear-gradient(
+          135deg,
+          #6c5ce7,
+          #8e7dff
+        );
+
+      box-shadow:
+        0 10px 25px rgba(108,92,231,.25);
+    }
+
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+    }
+
+
+    /* ================================
+       BRAND
+    ================================= */
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+
+      margin-bottom: 8px;
+
+      color: #f8fafc;
+    }
+
+
+    .brand span {
+      color: #60a5fa;
+    }
+
+
+    .subtitle {
+      color: #94a3b8;
+
+      font-size: 14px;
+
+      line-height: 1.6;
+
+      margin-bottom: 28px;
+    }
+
+
+    /* ================================
+       PASSWORD
+    ================================= */
+
+    .input-label {
+      display: block;
+
+      text-align: left;
+
+      color: #cbd5e1;
+
+      font-size: 13px;
+
+      font-weight: 700;
+
+      margin-bottom: 8px;
+    }
+
+
+    .password-input {
+      width: 100%;
+
+      padding: 14px 15px;
+
+      border-radius: 12px;
+
+      border:
+        1px solid rgba(255,255,255,.12);
+
+      background:
+        rgba(255,255,255,.06);
+
+      color: #ffffff;
+
+      outline: none;
+
+      font-size: 14px;
+
+      transition: .2s;
+    }
+
+
+    .password-input:focus {
+      border-color: #60a5fa;
+
+      box-shadow:
+        0 0 0 3px rgba(96,165,250,.10);
+    }
+
+
+    .password-input::placeholder {
+      color: #64748b;
+    }
+
+
+    /* ================================
+       BUTTON
+    ================================= */
+
+    .login-btn {
+      width: 100%;
+
+      margin-top: 16px;
+
+      padding: 14px;
+
+      border: none;
+
+      border-radius: 12px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #6c5ce7,
+          #806fff
+        );
+
+      color: #ffffff;
+
+      font-size: 14px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 8px 20px rgba(108,92,231,.20);
+
+      transition: .2s;
+    }
+
+
+    .login-btn:hover {
+      transform: translateY(-1px);
+    }
+
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+
+    /* ================================
+       ERROR
+    ================================= */
+
+    .error {
+      display: none;
+
+      margin-top: 14px;
+
+      padding: 11px;
+
+      border-radius: 10px;
+
+      background:
+        rgba(239,68,68,.10);
+
+      border:
+        1px solid rgba(239,68,68,.20);
+
+      color: #fca5a5;
+
+      font-size: 12px;
+    }
+
+
+    /* ================================
+       FOOTER
+    ================================= */
+
+    .note {
+      margin-top: 22px;
+
+      color: #64748b;
+
+      font-size: 11px;
+
+      line-height: 1.5;
+    }
+
+
+    /* ================================
+       MOBILE
+    ================================= */
+
+    @media (max-width: 480px) {
+
+      body {
+        padding: 14px;
+      }
+
+
+      .password-card {
+        padding: 30px 20px;
+
+        border-radius: 20px;
+      }
+
+
+      .logo {
+        width: 66px;
+        height: 66px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <div class="password-card">
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+      <img
+        src="banner.jpg"
+        alt="Coin Purchase"
+      >
+
+    </div>
+
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+      <span>Coin Purchase</span>
+
+    </div>
+
+
+    <p class="subtitle">
+
+      Enter the password to continue.
+
+    </p>
+
+
+    <!-- PASSWORD -->
+
+    <label
+      class="input-label"
+      for="password"
+    >
+      Website Password
+    </label>
+
+
+    <input
+      type="password"
+      id="password"
+      class="password-input"
+      placeholder="Enter password"
+      autocomplete="off"
+    >
+
+
+    <!-- BUTTON -->
+
+    <button
+      type="button"
+      class="login-btn"
+      onclick="checkPassword()"
+    >
+      Continue
+    </button>
+
+
+    <!-- ERROR -->
+
+    <div
+      class="error"
+      id="error"
+    >
+      Incorrect password. Please try again.
+    </div>
+
+
+    <div class="note">
+
+      Demo website access protection.
+
+    </div>
+
+
+  </div>
+
+
+  <script>
+
+    /*
+      Temporary website password
+    */
+
+    const WEBSITE_PASSWORD =
+      "Sonu3211@";
+
+
+    function checkPassword() {
+
+      const password =
+        document.getElementById(
+          "password"
+        ).value;
+
+      const error =
+        document.getElementById(
+          "error"
+        );
+
+
+      if (
+        password ===
+        WEBSITE_PASSWORD
+      ) {
+
+        /*
+          Remember that the
+          password was entered.
+        */
+
+        sessionStorage.setItem(
+          "websiteUnlocked",
+          "true"
+        );
+
+
+        /*
+          Open the original
+          User ID page.
+        */
+
+        window.location.href =
+          "select.html";
+
+      }
+
+      else {
+
+        error.style.display =
+          "block";
+
+      }
+
+    }
+
+
+    /*
+      Press Enter to continue
+    */
+
+    document
+      .getElementById("password")
+      .addEventListener(
+        "keydown",
+        function(event) {
+
+          if (
+            event.key === "Enter"
+          ) {
+
+            checkPassword();
+
+          }
+
+        }
+      );
+
+  </script>
+
+
+</body>
+
+</html>

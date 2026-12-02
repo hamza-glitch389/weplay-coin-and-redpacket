@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Payment Failed - Coin Purchase Demo</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    body {
+      min-height: 100vh;
+
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+      background:
+        radial-gradient(
+          circle at top,
+          #3b1220 0%,
+          #160b13 45%,
+          #08070b 100%
+        );
+
+      color: #ffffff;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 20px;
+    }
+
+
+    .failed-card {
+      width: 100%;
+      max-width: 500px;
+
+      background:
+        rgba(20, 15, 25, 0.96);
+
+      border:
+        1px solid rgba(255,255,255,.10);
+
+      border-radius: 24px;
+
+      padding: 32px 25px;
+
+      box-shadow:
+        0 25px 70px rgba(0,0,0,.50);
+    }
+
+
+    /* ================================
+       BRAND
+    ================================= */
+
+    .brand {
+      text-align: center;
+
+      font-size: 18px;
+      font-weight: 800;
+
+      color: #e2e8f0;
+
+      margin-bottom: 25px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+
+    .brand span {
+      color: #f87171;
+    }
+
+
+    .brand-coin {
+      width: 24px;
+      height: 24px;
+
+      object-fit: cover;
+
+      display: block;
+
+      border-radius: 50%;
+
+      flex-shrink: 0;
+    }
+
+
+    /* ================================
+       FAILED ICON
+    ================================= */
+
+    .failed-icon {
+      width: 86px;
+      height: 86px;
+
+      margin: 0 auto 18px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(239,68,68,.12);
+
+      border:
+        2px solid rgba(248,113,113,.45);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      color: #f87171;
+
+      font-size: 42px;
+      font-weight: 900;
+
+      box-shadow:
+        0 0 35px rgba(239,68,68,.12);
+
+      overflow: hidden;
+    }
+
+
+    .failed-icon img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+      border-radius: 50%;
+    }
+
+
+    /* ================================
+       TITLE
+    ================================= */
+
+    h1 {
+      text-align: center;
+
+      font-size: 28px;
+
+      color: #fee2e2;
+
+      margin-bottom: 9px;
+    }
+
+
+    .subtitle {
+      text-align: center;
+
+      color: #a8a0aa;
+
+      font-size: 14px;
+
+      line-height: 1.6;
+
+      margin-bottom: 25px;
+    }
+
+
+    /* ================================
+       FAILED BADGE
+    ================================= */
+
+    .failed-badge {
+      width: fit-content;
+
+      margin: 0 auto 23px;
+
+      padding: 7px 13px;
+
+      border-radius: 999px;
+
+      background:
+        rgba(239,68,68,.12);
+
+      border:
+        1px solid rgba(239,68,68,.25);
+
+      color: #fca5a5;
+
+      font-size: 11px;
+
+      font-weight: 800;
+    }
+
+
+    /* ================================
+       DETAILS
+    ================================= */
+
+    .details {
+      background:
+        rgba(255,255,255,.045);
+
+      border:
+        1px solid rgba(255,255,255,.08);
+
+      border-radius: 17px;
+
+      padding: 17px;
+    }
+
+
+    .detail-row {
+      display: flex;
+
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 18px;
+
+      padding: 11px 0;
+
+      border-bottom:
+        1px solid rgba(255,255,255,.07);
+    }
+
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+
+    .detail-label {
+      color: #8f8795;
+
+      font-size: 12px;
+
+      flex-shrink: 0;
+    }
+
+
+    .detail-value {
+      color: #f8fafc;
+
+      font-size: 13px;
+
+      font-weight: 700;
+
+      text-align: right;
+
+      word-break: break-word;
+    }
+
+
+    .failed-value {
+      color: #f87171;
+    }
+
+
+    /* ================================
+       REASON
+    ================================= */
+
+    .reason-box {
+      margin-top: 18px;
+
+      padding: 17px;
+
+      border-radius: 15px;
+
+      background:
+        rgba(239,68,68,.07);
+
+      border:
+        1px solid rgba(239,68,68,.18);
+    }
+
+
+    .reason-title {
+      display: flex;
+
+      align-items: center;
+
+      gap: 7px;
+
+      color: #fca5a5;
+
+      font-size: 13px;
+
+      font-weight: 800;
+
+      margin-bottom: 9px;
+    }
+
+
+    .reason-text {
+      color: #e5dfe4;
+
+      font-size: 13px;
+
+      line-height: 1.6;
+
+      word-break: break-word;
+    }
+
+
+    /* ================================
+       BUTTONS
+    ================================= */
+
+    .buttons {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 11px;
+
+      margin-top: 22px;
+    }
+
+
+    .btn {
+      text-decoration: none;
+
+      text-align: center;
+
+      padding: 13px 10px;
+
+      border-radius: 11px;
+
+      font-size: 13px;
+
+      font-weight: 800;
+
+      transition: .2s;
+    }
+
+
+    .dashboard-btn {
+      background:
+        linear-gradient(
+          135deg,
+          #6c5ce7,
+          #806fff
+        );
+
+      color: #fff;
+
+      box-shadow:
+        0 8px 20px rgba(108,92,231,.20);
+    }
+
+
+    .dashboard-btn:hover {
+      transform: translateY(-1px);
+    }
+
+
+    .new-btn {
+      background: rgba(255,255,255,.07);
+
+      border:
+        1px solid rgba(255,255,255,.12);
+
+      color: #d8d1da;
+    }
+
+
+    .new-btn:hover {
+      background: rgba(255,255,255,.11);
+    }
+
+
+    /* ================================
+       DEMO NOTE
+    ================================= */
+
+    .demo-note {
+      margin-top: 20px;
+
+      text-align: center;
+
+      color: #756d78;
+
+      font-size: 11px;
+
+      line-height: 1.6;
+    }
+
+
+    /* ================================
+       MOBILE
+    ================================= */
+
+    @media (max-width: 480px) {
+
+      body {
+        padding: 14px;
+      }
+
+
+      .failed-card {
+        padding: 28px 18px;
+
+        border-radius: 20px;
+      }
+
+
+      .failed-icon {
+        width: 76px;
+        height: 76px;
+
+        font-size: 36px;
+      }
+
+
+      h1 {
+        font-size: 24px;
+      }
+
+
+      .detail-row {
+        align-items: flex-start;
+      }
+
+
+      .detail-value {
+        max-width: 58%;
+      }
+
+
+      .buttons {
+        grid-template-columns: 1fr;
+      }
+
+
+      .brand-coin {
+        width: 22px;
+        height: 22px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <div class="failed-card">
+
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+      <img
+        src="red.webp"
+        alt="Coin"
+        class="brand-coin"
+      >
+
+      <span>Red Packets Purchase</span>
+      
+
+    </div>
+
+
+    <!-- FAILED ICON -->
+
+    <div class="failed-icon">
+
+      <img
+        src="banner.jpg"
+        alt="Payment Failed"
+      >
+
+    </div>
+
+
+    <!-- TITLE -->
+
+    <h1>
+      Payment Failed
+    </h1>
+
+
+    <p class="subtitle">
+
+      Your  transaction could not be completed.
+
+    </p>
+
+
+    <div class="failed-badge">
+
+       TRANSACTION • FAILED
+
+    </div>
+
+
+    <!-- DETAILS -->
+
+    <div class="details">
+
+
+      <div class="detail-row">
+
+        <span class="detail-label">
+          User Name
+        </span>
+
+        <span
+          class="detail-value"
+          id="userName"
+        >
+          —
+        </span>
+
+      </div>
+
+
+      <div class="detail-row">
+
+        <span class="detail-label">
+          User ID
+        </span>
+
+        <span
+          class="detail-value"
+          id="userId"
+        >
+          —
+        </span>
+
+      </div>
+
+
+      <div class="detail-row">
+
+        <span class="detail-label">
+          Date
+        </span>
+
+        <span
+          class="detail-value"
+          id="date"
+        >
+          —
+        </span>
+
+      </div>
+
+
+      <div class="detail-row">
+
+        <span class="detail-label">
+          Time
+        </span>
+
+        <span
+          class="detail-value"
+          id="time"
+        >
+          —
+        </span>
+
+      </div>
+
+
+      <div class="detail-row">
+
+        <span class="detail-label">
+          Coins
+        </span>
+
+        <span
+          class="detail-value"
+          id="coins"
+        >
+          —
+        </span>
+
+      </div>
+
+
+      <div class="detail-row">
+
+        <span class="detail-label">
+          Amount
+        </span>
+
+        <span
+          class="detail-value"
+          id="price"
+        >
+          —
+        </span>
+
+      </div>
+
+
+      <div class="detail-row">
+
+        <span class="detail-label">
+          Payment Method
+        </span>
+
+        <span
+          class="detail-value"
+          id="paymentMethod"
+        >
+          —
+        </span>
+
+      </div>
+
+
+      <div class="detail-row">
+
+        <span class="detail-label">
+          Transaction ID
+        </span>
+
+        <span
+          class="detail-value"
+          id="transactionId"
+        >
+          —
+        </span>
+
+      </div>
+
+
+      <div class="detail-row">
+
+        <span class="detail-label">
+          Status
+        </span>
+
+        <span
+          class="detail-value failed-value"
+          id="status"
+        >
+          Rejected
+        </span>
+
+      </div>
+
+
+    </div>
+
+
+    <!-- REJECTOIN REASON -->
+
+    <div class="reason-box">
+
+      <div class="reason-title">
+
+        
+        <span>
+          REJECTOIN REASON
+        </span>
+
+      </div>
+
+
+      <div
+        class="reason-text"
+        id="failureReason"
+      >
+        Demo payment was declined.
+
+      </div>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+      <a
+        href="dashboard.html"
+        class="btn dashboard-btn"
+      >
+        Dashboard
+      </a>
+
+
+      <a
+        href="name.html"
+        class="btn new-btn"
+      >
+        New Purchase
+      </a>
+
+    </div>
+
+
+    <!-- DEMO NOTE -->
+
+    <div class="demo-note">
+
+     Payment or financial
+      transaction was processed.
+
+    </div>
+
+
+  </div>
+
+
+
+  <script>
+
+    // =====================================
+    // SAFE COIN FORMATTER
+    // =====================================
+
+    function formatCoins(value) {
+
+      if (
+        value === null ||
+        value === undefined
+      ) {
+        return "—";
+      }
+
+
+      if (typeof value === "number") {
+
+        if (!Number.isFinite(value)) {
+          return "—";
+        }
+
+        return (
+          value.toLocaleString() +
+          " Coins"
+        );
+
+      }
+
+
+      const text =
+        String(value)
+          .trim()
+          .toLowerCase()
+          .replace(/,/g, "");
+
+
+      if (text === "") {
+        return "—";
+      }
+
+
+      let numberValue;
+
+
+      if (text.endsWith("k")) {
+
+        numberValue =
+          parseFloat(
+            text.slice(0, -1)
+          ) * 1000;
+
+      }
+
+      else if (text.endsWith("m")) {
+
+        numberValue =
+          parseFloat(
+            text.slice(0, -1)
+          ) * 1000000;
+
+      }
+
+      else {
+
+        numberValue =
+          parseFloat(text);
+
+      }
+
+
+      if (
+        !Number.isFinite(
+          numberValue
+        )
+      ) {
+        return "—";
+      }
+
+
+      return (
+        numberValue.toLocaleString() +
+        " Coins"
+      );
+
+    }
+
+
+    // =====================================
+    // LOAD DEMO RECEIPT
+    // =====================================
+
+    const receiptData =
+      localStorage.getItem(
+        "demoReceipt"
+      );
+
+
+    if (!receiptData) {
+
+      /*
+        If receipt does not exist,
+        try to use current demo data.
+      */
+
+      const currentUser =
+        localStorage.getItem(
+          "currentUser"
+        );
+
+      const selectedPackage =
+        localStorage.getItem(
+          "selectedPackage"
+        );
+
+      const selectedPaymentMethod =
+        localStorage.getItem(
+          "selectedPaymentMethod"
+        ) ||
+        "Card Payment";
+
+
+      try {
+
+        const user =
+          currentUser
+            ? JSON.parse(currentUser)
+            : {};
+
+        const packageData =
+          selectedPackage
+            ? JSON.parse(selectedPackage)
+            : {};
+
+
+        const now =
+          new Date();
+
+
+        document.getElementById(
+          "userName"
+        ).textContent =
+          user.name || "User";
+
+
+        document.getElementById(
+          "userId"
+        ).textContent =
+          user.id || "—";
+
+
+        document.getElementById(
+          "date"
+        ).textContent =
+          now.toLocaleDateString(
+            "en-PK",
+            {
+              day: "2-digit",
+              month: "short",
+              year: "numeric"
+            }
+          );
+
+
+        document.getElementById(
+          "time"
+        ).textContent =
+          now.toLocaleTimeString(
+            "en-PK",
+            {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit"
+            }
+          );
+
+
+        // ================================
+        // COINS - FIXED
+        // ================================
+
+        document.getElementById(
+          "coins"
+        ).textContent =
+          formatCoins(
+            packageData.coins
+          );
+
+
+        document.getElementById(
+          "price"
+        ).textContent =
+          packageData.price !==
+          undefined &&
+          packageData.price !==
+          null &&
+          packageData.price !== ""
+            ? "Rs. " +
+              Number(
+                packageData.price
+              ).toLocaleString()
+            : "Rs. —";
+
+
+        document.getElementById(
+          "paymentMethod"
+        ).textContent =
+          selectedPaymentMethod;
+
+
+        /*
+          NEW TRANSACTION ID FORMAT
+
+          Example:
+          TXN-2026-583214
+        */
+
+        document.getElementById(
+          "transactionId"
+        ).textContent =
+          "TXN-" +
+          new Date().getFullYear() +
+          "-" +
+          Math.floor(
+            100000 +
+            Math.random() * 900000
+          );
+
+
+        const savedReason =
+          localStorage.getItem(
+            "demoFailureReason"
+          ) || "";
+
+
+        document.getElementById(
+          "failureReason"
+        ).textContent =
+          savedReason ||
+          "Demo payment was declined.";
+
+      }
+
+      catch (error) {
+
+        console.log(
+          "Failed to load demo data."
+        );
+
+      }
+
+    }
+
+    else {
+
+      try {
+
+        const receipt =
+          JSON.parse(
+            receiptData
+          );
+
+
+        // USER NAME
+
+        document.getElementById(
+          "userName"
+        ).textContent =
+          receipt.userName ||
+          "User";
+
+
+        // USER ID
+
+        document.getElementById(
+          "userId"
+        ).textContent =
+          receipt.userId ||
+          "—";
+
+
+        // DATE + TIME
+
+        const processedAt =
+          receipt.processedAt
+            ? new Date(
+                receipt.processedAt
+              )
+            : new Date();
+
+
+        document.getElementById(
+          "date"
+        ).textContent =
+          processedAt.toLocaleDateString(
+            "en-PK",
+            {
+              day: "2-digit",
+              month: "short",
+              year: "numeric"
+            }
+          );
+
+
+        document.getElementById(
+          "time"
+        ).textContent =
+          processedAt.toLocaleTimeString(
+            "en-PK",
+            {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit"
+            }
+          );
+
+
+        // ================================
+        // COINS - FIXED
+        // ================================
+
+        document.getElementById(
+          "coins"
+        ).textContent =
+          formatCoins(
+            receipt.coins
+          );
+
+
+        // AMOUNT
+
+        document.getElementById(
+          "price"
+        ).textContent =
+          receipt.price !==
+          undefined &&
+          receipt.price !==
+          null &&
+          receipt.price !== ""
+            ? "Rs. " +
+              Number(
+                receipt.price
+              ).toLocaleString()
+            : "Rs. —";
+
+
+        // PAYMENT METHOD
+
+        document.getElementById(
+          "paymentMethod"
+        ).textContent =
+          receipt.paymentMethod ||
+          "Card Payment";
+
+
+        // TRANSACTION ID
+
+        document.getElementById(
+          "transactionId"
+        ).textContent =
+          receipt.transactionId ||
+          "—";
+
+
+        // STATUS
+
+        document.getElementById(
+          "status"
+        ).textContent =
+          "Rejected";
+
+
+        //  REJECTOIN REASON
+
+        const savedReason =
+          receipt.failureReason ||
+          localStorage.getItem(
+            "demoFailureReason"
+          ) ||
+          "Demo payment was declined.";
+
+
+        document.getElementById(
+          "failureReason"
+        ).textContent =
+          savedReason;
+
+
+      }
+
+      catch (error) {
+
+        document.getElementById(
+          "failureReason"
+        ).textContent =
+          "Demo payment was declined.";
+
+      }
+
+    }
+
+  </script>
+
+
+</body>
+
+</html>

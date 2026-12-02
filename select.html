@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Purchase</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #22252d 0%, #101114 45%, #08090b 100%);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .card {
+      background: rgba(24, 26, 31, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .brand-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand h1 {
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .brand p {
+      color: #9da3ad;
+      font-size: 14px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .option {
+      width: 100%;
+      text-decoration: none;
+      color: #fff;
+      background: #202329;
+      border: 1px solid #343840;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: 0.2s ease;
+    }
+
+    .option:hover {
+      transform: translateY(-2px);
+      border-color: #555b66;
+      background: #282b31;
+    }
+
+    .option:active {
+      transform: scale(0.98);
+    }
+
+    .option-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #111;
+    }
+
+    .option-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .option-content {
+      flex: 1;
+    }
+
+    .option-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .option-description {
+      color: #9da3ad;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .arrow {
+      font-size: 24px;
+      color: #8f96a1;
+      flex-shrink: 0;
+    }
+
+    .footer {
+      text-align: center;
+      color: #666c76;
+      font-size: 12px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 14px;
+      }
+
+      .card {
+        padding: 26px 18px;
+        border-radius: 20px;
+      }
+
+      .brand h1 {
+        font-size: 22px;
+      }
+
+      .option {
+        padding: 15px;
+      }
+
+      .option-icon {
+        width: 52px;
+        height: 52px;
+      }
+
+      .option-title {
+        font-size: 16px;
+      }
+
+      .option-description {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="card">
+
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="banner.jpg" alt="Logo">
+        </div>
+
+        <h1>Select Purchase</h1>
+        <p>Please select what you want to purchase</p>
+      </div>
+
+      <div class="options">
+
+        <!-- Red Packet Purchase -->
+        <a href="name.html" class="option">
+
+          <div class="option-icon">
+            <img src="red.webp" alt="Red Packet">
+          </div>
+
+          <div class="option-content">
+            <div class="option-title">
+              Red Packet Purchase
+            </div>
+
+            <div class="option-description">
+              Purchase Red Packets and continue to User ID selection.
+            </div>
+          </div>
+
+          <div class="arrow">
+            ›
+          </div>
+
+        </a>
+
+
+        <!-- Coin Purchase -->
+        <a href="coin.html" class="option">
+
+          <div class="option-icon">
+            <img src="banner.jpg" alt="Coin Purchase">
+          </div>
+
+          <div class="option-content">
+            <div class="option-title">
+              Coin Purchase
+            </div>
+
+            <div class="option-description">
+              Purchase Coins and continue to the Coin Purchase section.
+            </div>
+          </div>
+
+          <div class="arrow">
+            ›
+          </div>
+
+        </a>
+
+      </div>
+
+      <div class="footer">
+        Select an option to continue
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Panel - Coin Purchase Demo</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="page">
+
+    <!-- Header -->
+    <header class="header">
+
+      <div class="brand">
+        <div class="brand-icon">🎮</div>
+        <span>Admin Panel</span>
+      </div>
+
+      <nav>
+        <a href="coin.html">Home</a>
+      </nav>
+
+    </header>
+
+
+    <!-- Main -->
+    <main class="main">
+
+      <div class="card">
+
+        <h1>Admin Panel</h1>
+
+        <div class="tabs">
+          <div class="tab active">
+            Add User
+          </div>
+        </div>
+
+
+        <div class="form-area">
+
+          <!-- User ID -->
+          <label for="adminUserId">
+            User ID
+          </label>
+
+          <input
+            type="text"
+            id="adminUserId"
+            placeholder="Enter User ID"
+            autocomplete="off"
+          >
+
+
+          <!-- User Name -->
+          <label for="adminUserName" style="margin-top: 20px;">
+            User Name
+          </label>
+
+          <input
+            type="text"
+            id="adminUserName"
+            placeholder="Enter User Name"
+            autocomplete="off"
+          >
+
+
+          <!-- Save -->
+          <button
+            id="saveBtn"
+            onclick="saveUser()"
+          >
+            Save User
+          </button>
+
+
+          <!-- Message -->
+          <div
+            id="message"
+            class="admin-message hidden"
+          ></div>
+
+        </div>
+
+
+        <!-- Saved Users -->
+        <div class="saved-section">
+
+          <h2>Saved Users</h2>
+
+          <div id="userList"></div>
+
+        </div>
+
+
+        <!-- Back Home -->
+        <a
+          href="coin.html"
+          class="back-home"
+        >
+          ← Back to Home
+        </a>
+
+      </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+      <span>
+        Demo Coin Purchase
+      </span>
+
+      <span>
+        Admin Panel
+      </span>
+
+    </footer>
+
+  </div>
+
+
+  <script>
+
+    // Get saved users
+    function getUsers() {
+
+      const data = localStorage.getItem("demoUsers");
+
+      if (!data) {
+        return {};
+      }
+
+      try {
+        return JSON.parse(data);
+      } catch {
+        return {};
+      }
+    }
+
+
+    // Save user
+    function saveUser() {
+
+      const userId =
+        document.getElementById("adminUserId").value.trim();
+
+      const userName =
+        document.getElementById("adminUserName").value.trim();
+
+      const message =
+        document.getElementById("message");
+
+
+      // Check empty fields
+      if (userId === "" || userName === "") {
+
+        message.textContent =
+          "Please enter User ID and User Name.";
+
+        message.className =
+          "admin-message error-message";
+
+        return;
+      }
+
+
+      // Get existing users
+      const users = getUsers();
+
+
+      // Add / update user
+      users[userId] = userName;
+
+
+      // Save
+      localStorage.setItem(
+        "demoUsers",
+        JSON.stringify(users)
+      );
+
+
+      // Success
+      message.textContent =
+        "User saved successfully.";
+
+      message.className =
+        "admin-message success-message";
+
+
+      // Clear fields
+      document.getElementById("adminUserId").value = "";
+      document.getElementById("adminUserName").value = "";
+
+
+      // Refresh list
+      showUsers();
+    }
+
+
+    // Show users
+    function showUsers() {
+
+      const users = getUsers();
+
+      const userList =
+        document.getElementById("userList");
+
+
+      userList.innerHTML = "";
+
+
+      const ids = Object.keys(users);
+
+
+      if (ids.length === 0) {
+
+        userList.innerHTML = `
+          <div class="empty-users">
+            No users added yet.
+          </div>
+        `;
+
+        return;
+      }
+
+
+      ids.forEach(function(id) {
+
+        const item =
+          document.createElement("div");
+
+        item.className = "user-item";
+
+
+        item.innerHTML = `
+          <div class="user-info">
+            <div class="saved-id">
+              ${escapeHTML(id)}
+            </div>
+
+            <div class="saved-name">
+              ${escapeHTML(users[id])}
+            </div>
+          </div>
+
+          <button
+            class="delete-btn"
+            onclick="deleteUser('${escapeJS(id)}')"
+          >
+            Delete
+          </button>
+        `;
+
+
+        userList.appendChild(item);
+
+      });
+
+    }
+
+
+    // Delete user
+    function deleteUser(id) {
+
+      const users = getUsers();
+
+
+      if (!users[id]) {
+        return;
+      }
+
+
+      const confirmDelete =
+        confirm("Delete this user?");
+
+
+      if (!confirmDelete) {
+        return;
+      }
+
+
+      delete users[id];
+
+
+      localStorage.setItem(
+        "demoUsers",
+        JSON.stringify(users)
+      );
+
+
+      showUsers();
+
+    }
+
+
+    // Basic HTML escaping
+    function escapeHTML(value) {
+
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+    }
+
+
+    // Escape ID for JavaScript string
+    function escapeJS(value) {
+
+      return String(value)
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'");
+
+    }
+
+
+    // Load users when page opens
+    showUsers();
+
+  </script>
+
+</body>
+</html>
